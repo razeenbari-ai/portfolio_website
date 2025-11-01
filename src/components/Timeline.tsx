@@ -99,17 +99,17 @@ export default function Timeline() {
       <TimelineToggle orientation={orientation} onToggle={handleToggleOrientation} />
 
       {/* Timeline Container */}
-      <div ref={timelineRef} className="relative">
+      <div ref={timelineRef} className="timeline-container">
         {orientation === 'vertical' ? (
-          <div className="max-w-6xl mx-auto px-8">
-            <div className="relative">
-              {/* Central timeline line */}
-              <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-accent to-primary opacity-60 transform -translate-x-1/2" />
+          <div className="max-w-6xl mx-auto px-8 relative">
+            
+              {/* Central timeline line - centered on md+, left aligned on small screens */}
+              <div className="absolute md:left-1/2 left-10 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-accent to-primary opacity-60 md:transform md:-translate-x-1/2" />
               
               {/* Timeline nodes with alternating layout */}
-              <div className="space-y-24">
+              <div className="time-line-node space-y-24">
                 {timelineData.map((node, index) => (
-                  <div key={node.id} className="relative h-32">
+                  <div key={node.id} className="relative md:h-42 h-auto py-8 ">
                     <TimelineNode
                       node={node}
                       index={index}
@@ -120,7 +120,7 @@ export default function Timeline() {
                   </div>
                 ))}
               </div>
-            </div>
+         
           </div>
         ) : (
           <div className="px-4">
@@ -129,7 +129,7 @@ export default function Timeline() {
               <div className="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-primary via-accent to-primary opacity-40 rounded-full" />
               
               {/* Timeline nodes */}
-              <div className="flex space-x-12 overflow-x-auto pb-12" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+              <div className="flex space-x-12 overflow-x-auto pb-12 touch-pan-x" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                 {timelineData.map((node, index) => (
                   <TimelineNode
                     key={node.id}
@@ -158,9 +158,7 @@ export default function Timeline() {
             {timelineData.map((_, index) => (
               <motion.div
                 key={index}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  activeNode === index ? 'bg-primary scale-125' : 'bg-gray-600'
-                }`}
+                className={`w-2 h-2 rounded-full transition-all duration-300 ${activeNode === index ? 'bg-primary scale-125' : 'bg-gray-600'}`}
                 animate={{
                   scale: activeNode === index ? 1.25 : 1,
                   opacity: activeNode === index ? 1 : 0.5

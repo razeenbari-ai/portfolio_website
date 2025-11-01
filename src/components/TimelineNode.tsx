@@ -41,15 +41,15 @@ export default function TimelineNode({ node, index, isActive, orientation, isLef
       transition={{ delay: index * 0.1 }}
       className={`relative ${orientation === 'horizontal' ? 'flex-shrink-0 w-80' : 'w-full'}`}
     >
-      {/* Timeline Separator - following Material UI pattern */}
-      <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10">
+      {/* Timeline Separator - responsive: centered on md+, left/top on small screens */}
+      <div className="absolute md:left-1/2 left-4 md:top-1/2 top-4 transform md:-translate-x-1/2 md:-translate-y-1/2 z-10">
         <motion.div
-          className={`relative w-4 h-4 rounded-full bg-gradient-to-br from-primary to-accent ${getNodeGlow()} flex items-center justify-center shadow-lg`}
+          className={`${getNodeSize()} rounded-full bg-gradient-to-br from-primary to-accent ${getNodeGlow()} flex items-center justify-center shadow-lg`}
           whileHover={{ scale: 1.3 }}
           transition={{ type: "spring", stiffness: 300 }}
         >
           <div className="w-2 h-2 rounded-full bg-white" />
-          
+
           {/* Pulse effect for active nodes */}
           {isActive && (
             <motion.div
@@ -61,10 +61,18 @@ export default function TimelineNode({ node, index, isActive, orientation, isLef
         </motion.div>
       </div>
 
-      {/* Timeline Content - alternating sides like Material UI */}
-      <div className={`absolute top-1/2 transform -translate-y-1/2 ${isLeft ? 'right-1/2 mr-8' : 'left-1/2 ml-8'} w-72`}>
+      {/* Timeline Content - alternating sides on md+; stacked full-width on small screens */}
+      <div
+        className={`
+          ${orientation === 'horizontal' ? 'relative mt-6' : ''}
+          md:absolute md:top-1/2 md:transform md:-translate-y-1/2
+          ${isLeft ? 'md:right-1/2 md:mr-8' : 'md:left-1/2 md:ml-8'}
+          w-full md:w-72
+          pl-12 md:pl-0
+        `}
+      >
         <motion.div
-          className={`bg-card/80 backdrop-blur-sm border border-primary/20 rounded-lg p-6 hover:border-primary/40 transition-all duration-300 ${getNodeGlowColor(node.type)} shadow-lg hover:shadow-xl`}
+          className={`w-full md:w-72 bg-card/80 backdrop-blur-sm border border-primary/20 rounded-lg p-6 hover:border-primary/40 transition-all duration-300 ${getNodeGlowColor(node.type)} shadow-lg hover:shadow-xl`}
           whileHover={{ scale: 1.02, y: -2 }}
           layout
         >
