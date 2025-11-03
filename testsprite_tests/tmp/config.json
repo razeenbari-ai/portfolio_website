@@ -1,0 +1,16 @@
+{
+  "status": "commited",
+  "type": "backend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "backendAuthType": "public",
+  "executionArgs": {
+    "projectName": "Razeen",
+    "projectPath": "C:\\Users\\HP\\Documents\\Portfolio\\Razeen",
+    "testIds": [],
+    "additionalInstruction": "Test the portfolio website focusing on: 1) Hero page loading sequence and START TIMELINE button functionality, 2) Timeline display with proper card spacing and ordering (newest to oldest), 3) Back to Start button navigation, 4) Timeline card hover interactions, 5) Footer contact buttons, 6) Responsive design on different screen sizes, 7) Overall UI/UX quality and animations",
+    "envs": {
+      "API_KEY": "sk-user-Zy8E8xDsbXcJMfnh-CoEfO08MWJtmM1JZ7BhvWJuTCyrQzFPJbfVe4g-ZZfqclqpC_PRCwmpHiMOfOxiyuTeoR0JZqS3RQ9eCtIIKndbdkgdBuC6pVp2GhfDySw4mFMBD1o"
+    }
+  }
+}

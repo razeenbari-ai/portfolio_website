@@ -14,8 +14,8 @@ export default function Hero({ onStartTimeline }: HeroProps) {
 
   const loadingSequence = useMemo(() => [
     'Initializing AI Engineer Evolution Sequence...',
-    'Loading NeuraSphere → Syscrowd → Appedology → Spark AI',
-    'System Ready.',
+    'Loading the timeline...',
+    'System Ready...',
     'Muhammad Razeen Bari v5.0'
   ], []);
 

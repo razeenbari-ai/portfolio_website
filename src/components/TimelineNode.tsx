@@ -66,13 +66,13 @@ export default function TimelineNode({ node, index, isActive, orientation, isLef
         className={`
           ${orientation === 'horizontal' ? 'relative mt-6' : ''}
           md:absolute md:top-1/2 md:transform md:-translate-y-1/2
-          ${isLeft ? 'md:right-1/2 md:mr-8' : 'md:left-1/2 md:ml-8'}
-          w-full md:w-72
-          pl-12 md:pl-0
+          ${isLeft ? 'md:right-[calc(50%+3rem)]' : 'md:left-[calc(50%+3rem)]'}
+          w-full md:w-80
+          pl-20 md:pl-0
         `}
       >
         <motion.div
-          className={`w-full md:w-72 bg-card/80 backdrop-blur-sm border border-primary/20 rounded-lg p-6 hover:border-primary/40 transition-all duration-300 ${getNodeGlowColor(node.type)} shadow-lg hover:shadow-xl`}
+          className={`w-full md:w-80 bg-card/80 backdrop-blur-sm border border-primary/20 rounded-lg p-6 hover:border-primary/40 transition-all duration-300 ${getNodeGlowColor(node.type)} shadow-lg hover:shadow-xl`}
           whileHover={{ scale: 1.02, y: -2 }}
           layout
         >
