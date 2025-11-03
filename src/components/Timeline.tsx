@@ -48,7 +48,7 @@ export default function Timeline() {
             transition={{ delay: 0.2, duration: 0.8, type: "spring" }}
             className="text-5xl md:text-7xl font-bold text-white mb-6"
           >
-            My Roadmap
+            My Roadmap...
           </motion.h2>
         </div>
       </motion.div>
